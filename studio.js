@@ -31,9 +31,9 @@ function studio(canvas){
  uniform vec3 sky;
  uniform float night;
  void main(){
- vec3 c=mix(color,color*vec3(.27,.39,.57),night);
+ vec3 c=mix(color,color*vec3(.36,.52,.71),night);
  if(color.g>.86&&color.r<.5||color.r>.96&&color.b<.45)c=color;
- gl_FragColor=vec4(mix(c,sky,smoothstep(16.,340.,depth)*.56),1.);
+ gl_FragColor=vec4(mix(c,sky,smoothstep(30.,360.,depth)*.33),1.);
  }`);
  gl.linkProgram(program);if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error('Ошибка графического модуля');
  gl.useProgram(program);gl.enable(gl.DEPTH_TEST);
