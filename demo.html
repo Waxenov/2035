@@ -43,3 +43,16 @@ function pause(){clearInterval(timer);timer=null}
 el('go').onclick=()=>{if(timer)pause();else{if(t===25)t=0;timer=setInterval(()=>{t=Math.min(25,(Math.round(t*20)+1)/20);if(t===25)pause();draw()},50)}draw()};
 el('reset').onclick=()=>{pause();t=0;draw()};el('step').onclick=()=>{pause();t=times.find(x=>x>t)??0;draw()};draw()
 </script>
+<details><summary>Когда подвесная система дешевле ровера?</summary>
+<p>Сравним одинаковую зону контроля и срок эксплуатации. Введите свои оценки в рублях. Цены оборудования пока не подтверждены.</p>
+<main><section><label>Длина трассы, м<input type=number min=1 id="meters" value=200></label><label>Ровер с доком и обслуживанием, ₽<input min=0 type=number id="rover"></label><label>Каретка с доком и обслуживанием без пути, ₽<input min=0 type=number id="rail"></label><label>Путь с опорами и монтажом, ₽/м<input min=0 type=number id="cost"></label></section>
+<section><b>Порог стоимости пути</b><h2 id="limit"></h2><p id="result"></p><small>Включите в смету навигацию, подготовку участка, обслуживание трассы и замены батарей за одинаковый период. Если одной машины недостаточно, учтите весь парк.</small></section></main></details>
+<script>
+function compare(){
+let [m,r,k,c]=['meters','rover','rail','cost'].map(id=>el(id).valueAsNumber),ok=m>0&&r>=0&&k>=0,f=x=>x.toLocaleString('ru-RU',{maximumFractionDigits:2});
+el('limit').textContent=!ok?'Введите длину и обе сметы':r<=k?'У каретки нет запаса на путь':f((r-k)/m)+' ₽/м';
+let diff=k+m*c-r;
+el('result').textContent=ok&&c>=0?(diff===0?'Стоимость одинакова':(diff>0?'Ровер':'Подвесная система')+' дешевле на '+f(Math.abs(diff))+' ₽'):'Порог равен разнице смет без пути, делённой на длину трассы. Для сравнения укажите цену метра.';
+}
+document.addEventListener('input',compare);compare()
+</script></html>
