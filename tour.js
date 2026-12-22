@@ -35,6 +35,26 @@ function launch3D(){
  canvas.onpointerup=canvas.onpointercancel=()=>drag=null;
  canvas.onwheel=e=>{e.preventDefault();manual();setCam(0);zoom=Math.max(.32,Math.min(2,zoom*Math.exp(e.deltaY*.001)));dirty=true};
  window.addEventListener('resize',()=>dirty=true);
+ const obstacle=mesh((B,C)=>{B(0,0,0,1.9,1.6,1.4,0xc1894e);for(let x of [-.65,.65])B(x,0,0,.1,1.62,1.44,0x523c2f)});
+ const spill=mesh((B,C)=>{C(0,.04,0,1.25,.04,0x171f25);C(.7,.04,.65,.76,.045,0x222033)});
+ const shield=mesh((B,C)=>{B(0,0,0,1.6,2.4,.45,0xb7c9d4);B(0,1.8,.24,.45,.4,.06,0xff9832)});
+ function subjects(i,u,v){
+ let w=u+2.55,r=v+(v>0?-2.5:2.5),hit=run.stops.some(h=>h.i===i&&h.hit);
+ let model=hit?[null,bare,spill,obstacle,obstacle,noVest,obstacle][i]:person;
+ if(hit&&i===3)draw(shield,w,0,r-1);
+ draw(model,w,0,r,0,1);draw(model,w,0,r);
+ return [w,i===2?.2:1.04,r]
+ }
+ function capture(z){
+ let [u,v]=xy(points[z.i]),target=[u+2.55,z.i===2?.2:1.04,v+(v>0?-2.5:2.5)];
+ frame([u,2.38,v],target,night);draw(base);draw(plant,0,0,0,0,1);draw(plant);subjects(z.i,u,v);
+ let photo=document.createElement('canvas'),g=photo.getContext('2d');
+ photo.width=480;photo.height=270;
+ let w=Math.min(canvas.width,canvas.height*16/9),h=Math.min(canvas.height,canvas.width*9/16);
+ g.drawImage(canvas,(canvas.width-w)/2,(canvas.height-h)/2,w,h,0,0,480,270);
+ g.fillStyle='#061921db';g.fillRect(0,238,480,32);g.fillStyle='#fff';g.font='14px monospace';g.fillText('R-01  /  '+time(z.t)+'  /  '+zones[z.i]+'  •  СИМУЛЯЦИЯ',12,259);
+ z.photo=photo.toDataURL('image/jpeg',.8)
+ }
  function tick(now){
  if(!sceneOpen)return;
  requestAnimationFrame(tick);
@@ -59,6 +79,7 @@ function launch3D(){
  let dir=k?Math.atan2(L[k].p[1]-L[k-1].p[1],L[k].p[0]-L[k-1].p[0]):0;
  let dx=Math.cos(dir),dz=Math.sin(dir),d=zoom*Math.max(151,173*canvas.clientHeight/canvas.clientWidth);
  let eye=cam===0?[d*Math.cos(pitch)*Math.sin(yaw),d*Math.sin(pitch),d*Math.cos(pitch)*Math.cos(yaw)]:cam===1?[x-7*dx,4.2,z-7*dz]:[x+.55*dx,2.38,z+.55*dz];
+ for(let z of run.stops)if(z.hit&&z.t<=elapsed&&!z.photo&&!done)capture(z);
  let project=frame(eye,cam===0?[0,0,0]:[x+dx*(cam===1?4:14),cam===1?.7:1.55,z+dz*(cam===1?4:14)],night);
  if(!project)return;
  draw(base);draw(plant,0,0,0,0,1);draw(plant);draw(routeMesh);
@@ -66,7 +87,7 @@ function launch3D(){
  let checked=run.stops.filter(q=>q.t<=elapsed),current=checked.at(-1),next=run.stops[checked.length],hits=checked.filter(q=>q.hit);
  points.forEach((p,i)=>{
  let [u,v]=xy(p),el=pins[i];
- if(i){let w=u+2.55,r=v+(v>0?-2.5:2.5),hit=run.stops.some(h=>h.i===i&&h.hit),model=hit&&i===1?bare:hit&&i===5?noVest:person;draw(model,w,0,r,0,1);draw(model,w,0,r)}
+ if(i)subjects(i,u,v);
  let [px,py,depth]=project([u,i?3:5,v]);el.hidden=depth<1||cam!==0&&i!==next?.i||py<72||py>innerHeight-115;
  el.style.left=px+'px';el.style.top=py+'px';el.className='pin '+(hits.some(h=>h.i===i)?'alert':next?.i===i?'focus':'')
  });
