@@ -52,10 +52,10 @@ function factory({mesh}){
  B(x,.7,14,3,3,12,white);B(x,.5,22,3,2.9,3,blue);B(x,2,23.52,2.8,1,.08,navy);
  for(let z of [10,18,22])C(x-1.6,.64,z,.64,3.2,navy,12,1)
  }
- for(let x of [-64,-32,0,32,64])for(let z of [-38,38]){
+ for(let x of [-58,-26,6,38,70])for(let z of [-38,38]){
  C(x,0,z,.11,7,steel,8);B(x,6.9,z-Math.sign(z),.18,.16,2,navy);B(x,6.8,z-2*Math.sign(z),.7,.22,1.4,teal)
  }
- for(let z of [-43,43]){B(0,0,z,154,1,navy);for(let x=-76;x<=76;x+=4)B(x,0,z,.27,2,.27,steel)}
+ for(let z of [-43,43]){B(0,0,z,154,1,.28,navy);for(let x=-76;x<=76;x+=4)B(x,0,z,.27,2,.27,steel)}
  for(let i=0;i<90;i++){
  let x=Math.sin(i*37)*112,z=(i%2?1:-1)*(48+i%17);
  C(x,0,z,.33,2,navy,6);C(x,1.5,z,1.4,3+i%4,0x3d786b,7);
@@ -77,9 +77,9 @@ function factory({mesh}){
  for(let z of [-.23,.23])C(.43,2.36,z,.13,.07,teal,14,1);
  C(0,2.64,0,.3,.2,navy);C(0,2.85,0,.28,.09,teal)
  });
- const person=mesh((B,C)=>{
+ const worker=(vest,helmet)=>mesh((B,C)=>{
  for(let k of [-1,1]){B(k*.17,0,0,.24,.92,.3,navy);B(k*.39,1,0,.17,.56,.24,blue)}
- B(0,.85,0,.65,.82,.39,orange);B(0,1.12,0,.68,.12,.43,white);C(0,1.65,0,.23,.36,0xd59b73,10);C(0,2,0,.3,.16,0xffbb29,12)
+ B(0,.85,0,.65,.82,.39,vest?orange:blue);if(vest)B(0,1.12,0,.68,.12,.43,white);C(0,1.65,0,.23,.36,0xd59b73,10);if(helmet)C(0,2,0,.3,.16,0xffbb29,12)
  });
- return {base,plant,rover,person}
+ return {base,plant,rover,person:worker(true,true),bare:worker(true,false),noVest:worker(false,true)}
 }
