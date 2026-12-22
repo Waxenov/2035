@@ -1,7 +1,78 @@
-<!doctype html>
-<html lang="ru"><head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Автономный робот-инспектор · ОмГТУ</title>
-<meta http-equiv="refresh" content="0;url=./demo.html">
-</head><body><a href="./demo.html">Запустить демонстрацию робота-инспектора</a></body></html>
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Контур • Стенд ОмГТУ</title>
+<style>
+*{box-sizing:border-box}body{background:#091118;color:#e3edf3;font:15px/1.45 system-ui;margin:0;--mint:#66edc2;--dim:#98afbe;--line:#273947;color-scheme:dark}main{max-width:1510px;margin:auto;padding:0 3vw 36px}header,nav,.row,.controls{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:18px 0;border-bottom:1px solid var(--line);gap:30px}.logo{font-weight:800;font-size:20px;letter-spacing:3px;display:flex;align-items:center;gap:12px}.logo i{width:26px;height:26px;border:3px solid var(--mint);border-radius:8px;transform:rotate(45deg);box-shadow:inset 0 0 0 5px #091118,inset 0 0 0 9px var(--mint)}
+button,select{border:1px solid #334956;background:#192934;font:inherit;color:inherit;padding:9px 14px;border-radius:8px;cursor:pointer}nav button{background:none;border-color:transparent;color:var(--dim)}.active{color:var(--mint);background:#18332f}button:hover{border-color:var(--mint)}button:disabled{opacity:.55;cursor:default}.primary{background:var(--mint);color:#08241d;font-weight:700;min-width:145px}small,.dim,p{color:var(--dim)}small{font-size:13px}.tag{color:#ffbf7c;font:12px monospace;letter-spacing:1px;margin-left:auto}h1{font-size:clamp(23px,2.4vw,36px);letter-spacing:-1px;margin:0}h2{font-size:18px;margin:0}.row{justify-content:space-between}.heading{margin:22px 0 18px}.box,.stats{border:1px solid var(--line);background:#101d27;border-radius:14px;overflow:hidden}.pad{padding:20px}.layout{display:grid;grid-template-columns:minmax(0,2.15fr) minmax(320px,1fr);gap:16px}.stats{display:grid;grid-template-columns:repeat(4,1fr);margin-bottom:16px}.stats div{padding:14px 22px;border-right:1px solid var(--line)}strong{display:block;font-size:25px;font-weight:600;font-variant-numeric:tabular-nums}b,a{color:var(--mint)}.amber{color:#ffb664}.map{width:100%;display:block;max-height:53vh;background:#0c1922}.bar{height:7px;background:#293b47;border-radius:9px;overflow:hidden;margin:10px 0 16px}.bar i{display:block;height:100%;background:var(--mint)}.controls{padding:14px;justify-content:center}.line,article{border-top:1px solid var(--line);padding:14px 0}.notice{padding:12px 14px;background:#1a303b;border-radius:8px;margin:14px 0}.maphead{padding:14px 18px}article p{margin:5px 0}input{width:100%;accent-color:var(--mint);margin:15px 0 24px}footer{margin-top:20px;font-size:13px;color:var(--dim)}.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.caption{font:13px monospace;color:var(--mint);letter-spacing:1px}.twocol{display:grid;grid-template-columns:1fr 1.4fr;gap:16px}summary{cursor:pointer}svg text{font-family:system-ui;font-weight:600}
+@media(max-width:950px){.layout,.twocol,.columns{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}.stats div{padding:10px}.map{max-height:none}header{gap:12px}nav{order:3;gap:2px}button,select,nav button{font-size:14px;padding:8px}.tag{font-size:10px}strong{font-size:21px}.maphead{padding:10px}.controls{gap:6px}.pad{padding:14px}}
+</style>
+<main><header><div class="logo"><i></i>КОНТУР</div><nav id="nav"></nav><span class="tag">● СИМУЛЯЦИЯ　/　ОМГТУ</span></header>
+<div id="head" class="row heading"></div><div id="stats" class="stats"></div><div id="body"></div>
+<footer>ОмГТУ　/　РОСТ 2035　 ·　Учебный стенд на условных данных. Распознавание событий имитируется.　<a href="demo.html">Первая версия</a>　·　<a href="https://github.com/Waxenov/2035">О проекте</a></footer></main>
+<script src="patrol.js"></script><script src="campus.js"></script><script>
+const $=id=>document.getElementById(id),fmt=(x,n=0)=>x.toLocaleString('ru-RU',{maximumFractionDigits:n}),time=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0'),titles=['Обзор','Инженерный центр','Эксперимент','Журнал'],line=(a,b)=>'<div class="row line"><span class="dim">'+a+'</span><span>'+b+'</span></div>',bar=(v,color='#66edc2')=>'<div class="bar"><i style="width:'+Math.min(100,v)+'%;background:'+color+'"></i></div>';
+let c={ah:6,speed:1,temp:5,w:90},policy=2,s=empty(),round=0,tab=0,watch=true,elapsed=0,playing=false,done=false,rate=60,log=[],n=30,run=trip(c,s,policy,round);
+function save(){try{localStorage.setItem('kontur1',JSON.stringify({c,policy,s,round,log}))}catch{}}
+try{let data=JSON.parse(localStorage.getItem('kontur1'));if(data){({c,policy,s,round,log}=data);run=trip(c,s,policy,round)}}catch{}
+function stats(items){$('stats').innerHTML=items.map(([a,b])=>'<div><small>'+a+'</small><strong>'+b+'</strong></div>').join('')}
+function options(arr,k){return arr.map((v,i)=>'<option value="'+i+'" '+(i===k?'selected':'')+'>'+v+'</option>').join('')}
+function render(){
+ $('nav').innerHTML=titles.map((v,i)=>'<button class="'+(tab===i?'active':'')+'" onclick="tab='+i+';render()">'+v+(i===3?' · '+log.length:'')+'</button>').join('');
+ $('head').innerHTML='<h1>'+['Патрулирование','Энергия и запас хода','Сравнение маршрутов','Журнал поста'][tab]+'</h1>'+(tab===0?'<div><button class="'+(watch?'active':'')+'" onclick="watch=true;render()">Наблюдатель</button> <button class="'+(!watch?'active':'')+'" onclick="watch=false;render()">Оператор</button></div>':'<small>Учебная площадка　 /　 6 зон контроля</small>');
+ if(tab===1)return engineering();if(tab===2)return comparison();if(tab===3)return journal();
+ $('body').innerHTML=`<div class="layout"><section class="box"><div class="row maphead"><h2>Площадка № 1</h2><small>План маршрута　 <b>●</b> док　 <span class="amber">●</span> событие</small></div>
+ <svg class="map" viewBox="0 0 800 510" aria-label="Учебный план завода">${campus()}<g id="overlay"></g></svg>
+ <div class="controls"><button id="go" class="primary" onclick="toggle()"></button><button onclick="step()">Следующая точка</button><select aria-label="Ускорение" onchange="rate=+this.value">${[10,30,60,120].map(v=>'<option '+(v===rate?'selected':'')+' value="'+v+'">× '+v+'</option>').join('')}</select><button onclick="reset()">Сброс рейса</button></div></section>
+ <section class="box pad"><div class="row"><span class="caption">РОВЕР　 R-01</span><small id="status"></small></div><div id="panel"></div></section></div>`;
+ paint()
+}
+function reset(){playing=false;elapsed=0;done=false;run=trip(c,s,policy,round);render()}
+function toggle(){if(done)reset();playing=!playing;paint()}
+function step(){if(done)reset();playing=false;advance(run.stops.find(z=>z.t>elapsed)?.t??run.t)}
+function advance(t){
+ if(!run.t)return;
+ elapsed=Math.min(t,run.t);
+ if(elapsed>=run.t&&!done){
+ playing=false;done=true;round++;learn(s,run);
+ log.unshift(...run.stops.filter(z=>z.hit).map(z=>({id:round+'-'+z.i,r:round,i:z.i,t:z.t,delay:run.t-z.t,status:'На проверке'})));save();render()
+ }else if(tab===0)paint()
+}
+setInterval(()=>{if(playing)advance(elapsed+rate/10)},100)
+function paint(){
+ let {stops,t,line:L,m,wh}=run,away=elapsed>0&&!done,visible=watch||!away,checked=stops.filter(z=>z.t<=elapsed),hits=checked.filter(z=>z.hit),pct=100-power(c)*elapsed/36/available(c);
+ let j=L.findIndex(q=>q.t>elapsed),a=L[j-1]||L.at(-1),b=L[j]||a,f=(elapsed-a.t)/(b.t-a.t||1),p=a.p.map((x,k)=>x+f*(b.p[k]-x));
+ stats([['Длина маршрута',fmt(m,1)+' м'],['План осмотра',stops.length+' из 6 зон'],['Время рейса · мин:с',time(t)],['Расход за рейс',fmt(wh,1)+' Вт·ч']]);
+ let labels=points.map(([x,y],i)=>{
+ let hit=visible&&hits.some(z=>z.i===i),color=hit?'#ffb664':!i||visible&&checked.some(z=>z.i===i)?'#66edc2':'#c3d6e0',u=i===0?88:i===3?703:x,v=y===90?55:y===420?452:y-37;
+ return `<circle cx="${x}" cy="${y}" r="8" fill="#0c1922" stroke="${color}" stroke-width="3"/><g transform="translate(${u} ${v})"><rect x="-72" y="-16" width="144" height="31" rx="6" fill="#101d27" stroke="#44606d"/><text font-size="16" text-anchor="middle" y="5" fill="${color}">${i?i+' · ':''}${zones[i]}</text></g>`}).join('');
+ $('overlay').innerHTML=`<polyline points="${L.map(q=>q.p).join(' ')}" fill="none" stroke="#84ace4" stroke-width="4" stroke-dasharray="8 7"/>`+(visible?`<polyline points="${L.filter(q=>q.t<=elapsed).map(q=>q.p).concat([p]).join(' ')}" fill="none" stroke="#66edc2" stroke-width="4"/>`:'')+labels+(visible?`<g transform="translate(${p.join(' ')})"><circle r="26" fill="#66edc233" stroke="#66edc2"/><rect x="-16" y="-12" width="32" height="24" rx="6" fill="white"/><circle r="9" fill="#10232c"/><circle r="5" fill="#44eebe"/></g>`:'');
+ $('go').textContent=!t?'Нет энергии':done?'Новый рейс':playing?'Ⅱ　Пауза':elapsed?'▶　Продолжить':'▶　Начать обход';$('go').disabled=!t;
+ $('status').textContent=away?'Вне связи':'Док D-01';
+ $('panel').innerHTML=`<h2 style="margin:15px 0">Рейс № ${done?round:round+1}　 ·　 ${time(elapsed)}</h2>
+ <div class="row"><small>${visible?'Заряд по модели':'Прогноз заряда'}</small><b>${fmt(pct,1)} %</b></div>${bar(pct)}
+ <select style="width:100%" aria-label="Алгоритм" ${elapsed?'disabled':''} onchange="policy=+this.value;save();reset()">${options(policies,policy)}</select>
+ <div class="notice">${!t?'Нет доступных точек с резервом 20%. Измени параметры батареи.':done?'Стыковка завершена. На пост передано событий — '+hits.length+'. Перед новым рейсом моделируется полная зарядка.':!away?'План готов. При старте связь с постом прервётся.':!watch?'Показан только план. Данные поступят после возвращения.':'Очередь на борту · '+hits.length+' событий. Пост не видит их до стыковки.'}</div>
+ <div class="row"><h2>Порядок обхода</h2><small>мин:с</small></div>`+stops.map(z=>'<div class="row" style="margin-top:11px"><span>'+z.i+'　'+zones[z.i]+'</span><span class="'+(visible&&checked.includes(z)&&z.hit?'amber':'dim')+'">'+(visible&&checked.includes(z)?z.hit?'Событие':'✓':'')+'　'+time(z.t)+'</span></div>').join('')+'<p>Возврат с запасом '+fmt(100-100*wh/available(c),1)+' %</p>';
+}
+function engineering(){
+ playing=false;
+ $('body').innerHTML='<div class="twocol"><section class="box pad"><h2>Параметры ровера</h2><p>Изменения пересчитывают следующий рейс.</p>'+[['ah','Ёмкость АКБ, А·ч',1,30,.5],['speed','Скорость, м/с',.3,2,.1],['temp','Температура, °C',-35,30,1],['w','Мощность без обогрева, Вт',40,250,5]].map(([k,l,min,max,step])=>`<label class="row">${l}<b id="${k}"></b><input type="range" min="${min}" max="${max}" step="${step}" value="${c[k]}" oninput="recalc()"></label>`).join('')+'<button class="primary" onclick="apply()">Применить и начать с дока</button><p>Незавершённый рейс будет сброшен. Журнал сохранится.</p></section><section id="calc" class="box pad"></section></div>';recalc()
+}
+function draft(){return Object.fromEntries([...document.querySelectorAll('input')].map(e=>[e.previousElementSibling.id,+e.value]))}
+function apply(){c=draft();tab=0;save();reset()}
+function recalc(){
+ let v=draft();Object.keys(v).forEach(k=>$(k).textContent=fmt(v[k],1));
+ let e=available(v),w=power(v),r=trip(v,s,policy,round),budget=e*.8,limit=budget/w*3600;
+ stats([['Энергия АКБ',fmt(e,1)+' Вт·ч'],['Потребление',fmt(w,1)+' Вт'],['До резерва',fmt(limit/60,1)+' мин'],['Без остановок',fmt(limit*v.speed)+' м']]);
+ $('calc').innerHTML='<h2>Расчёт рейса · '+policies[policy]+'</h2>'+line('Проверено по плану',r.stops.length+' / 6 зон')+line('Путь с возвратом',fmt(r.m,1)+' м')+line('Расход / бюджет',fmt(r.wh,1)+' / '+fmt(budget,1)+' Вт·ч')+bar(r.wh/budget*100)+
+ '<div class="notice">'+(r.stops.length===6?'Все точки доступны с резервом 20%.':'При выбранном порядке пропущены зоны · '+zones.slice(1).filter((_,j)=>!r.route.includes(j+1)).join(', '))+'</div><h2>Математическая модель</h2><p>E = 24 · Q · (1 − 0,005 · max(0, 10 − T))</p><p>P = P₀ + 1,2 · max(0, 5 − T)</p><p>t = L / v + 20 · N = '+fmt(r.t,1)+' с<br>Расход = P · t / 3600 = '+fmt(r.wh,2)+' Вт·ч</p><small>Q — ёмкость, T — температура, L — путь в метрах, N — число осмотров по 20 с. Напряжение 24 В. Коэффициенты холода условные. Мощность постоянна, влияние скорости на тягу отдельно не моделируется.</small>'
+}
+function comparison(){
+ let results=policies.map((v,i)=>experiment(c,i,n));
+ stats([['Рейсы на стратегию',n],['Событий в сценарии',results[0].total],['Резерв батареи','20 %'],['Время на точку','20 с']]);
+ $('body').innerHTML='<div class="row"><p>У всех стратегий одинаковые окна событий относительно старта каждого рейса.</p><select aria-label="Число рейсов" onchange="n=+this.value;comparison()">'+[10,30,100].map(v=>'<option '+(n===v?'selected':'')+' value="'+v+'">'+v+' рейсов</option>').join('')+'</select></div><div class="columns">'+results.map((r,i)=>`<section class="box pad"><h2>${policies[i]}</h2><p>Обнаружено событий</p><strong>${r.hits} / ${r.total}</strong>${bar(r.hits/r.total*100,['#8ca6c8','#f4bd78','#66edc2'][i])}${line('Пропуски',r.total-r.hits)+line('Осмотры',r.visits)+line('Путь',fmt(r.m/1000,1)+' км')+line('Энергия',fmt(r.wh/1000,2)+' кВт·ч')+line('До дока после события',r.delay===null?'—':time(r.delay)+' мин:с')}<button onclick="policy=${i};tab=0;save();reset()">Запланировать рейс</button></section>`).join('')+'</div><p>Выбор стратегии сбрасывает текущий рейс. Эксперимент каждый раз начинается с чистой истории. Зарядка и её длительность в сравнении не учитываются. Набор событий синтетический, результаты зависят от сценария.</p><section class="box pad"><h2>Приоритеты следующего рейса по журналу обходов</h2>'+zones.slice(1).map((z,i)=>'<div class="row">'+z+'<b>'+risk(i+1,s)+' / 100</b></div>'+bar(risk(i+1,s))).join('')+'<small>45% — заданная опасность, 30% — доля срабатываний со сглаживанием (события + 1) / (визиты + 2), 25% — давность до трёх рейсов. Каждые три пропущенных рейса дают 40 дополнительных баллов, каждый метр до цели стоит 0,065 балла. В симуляции все срабатывания считаются верными.</small></section>'
+}
+function journal(){
+ stats([['Рейсов завершено',round],['Получено',log.length],['На проверке',log.filter(z=>z.status==='На проверке').length],['Подтверждено',log.filter(z=>z.status==='Подтверждено').length]]);
+ $('body').innerHTML='<section class="box pad"><h2>Карточки событий · D-01</h2><p>Записи сохраняются в этом браузере после стыковки. Решения оператора отмечаются отдельно от модели риска.</p>'+(log.length?log.map((z,j)=>`<article class="row"><div><small>R-01 / Рейс ${z.r}　 ·　 ${time(z.t)} от старта</small><h2>${issues[z.i]}</h2><p>${zones[z.i]} · доставка через ${time(z.delay)} мин:с</p></div><select aria-label="Решение ${z.id}" onchange="log[${j}].status=this.value;save();render()">${['На проверке','Подтверждено','Отклонено'].map(v=>'<option '+(z.status===v?'selected':'')+'>'+v+'</option>').join('')}</select></article>`).join(''):'<div class="notice">Нет полученных событий. Завершите рейс на вкладке «Обзор».</div>')+'</section>'
+}
+render()
+</script></html>
