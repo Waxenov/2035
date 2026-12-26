@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0b1c28">
+<title>КОНТУР • Инструкция к демонстрационному стенду М-01</title>
+<style>
+*{box-sizing:border-box}
+:root{--ink:#102735;--blue:#0b1c28;--green:#006454;--mint:#63eac2;--line:#cbdadf;--sub:#435e6a}
+body{margin:0;background:#e9f0f2;color:var(--ink);font:17px/1.5 "Segoe UI",Arial,sans-serif}
+html{scroll-padding-top:8.8rem}
+a{color:var(--green);text-underline-offset:.18em}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:3px solid #ec8c1f;outline-offset:3px}
+.top{position:sticky;top:0;z-index:2;background:var(--blue);color:white;box-shadow:0 2px 6px #14374825}
+.menu,nav{max-width:980px;margin:auto;padding:14px 28px;display:flex;align-items:center;gap:14px}
+.brand{font-size:19px;font-weight:800;letter-spacing:3px;display:inline-flex;align-items:center;gap:12px;margin-right:auto}
+.brand i{width:20px;height:20px;transform:rotate(45deg);border:3px solid var(--mint);border-radius:5px;box-shadow:inset 0 0 0 4px var(--blue),inset 0 0 0 6px var(--mint)}
+.top a{font-size:15px;text-decoration:none;color:#eef8fc;padding:8px 14px;border:1px solid #53707c;border-radius:8px;font-weight:600;white-space:nowrap}
+.top a:hover{color:var(--mint);border-color:var(--mint)}
+.top a.launch{color:var(--blue);background:var(--mint);border-color:transparent}
+.top .launch:hover{background:#a6f6dd}
+nav{border-top:1px solid #2e4653;padding:6px 20px;justify-content:space-between;overflow:auto;gap:10px}
+nav a{font-weight:500!important;border:none!important;padding:6px 9px!important}
+nav a[aria-current]{background:#24404c;color:var(--mint)}
+nav span{font-size:12px;color:var(--mint);margin-right:7px;letter-spacing:.06em}
+main{width:min(920px,100%);margin:26px auto 36px}
+article{background:white;border-radius:14px;padding:38px 52px;margin:0 0 22px;box-shadow:0 3px 14px #1437480e}
+.running,footer{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:13px;font-weight:600;color:var(--sub)}
+.running{padding:0 0 11px;border-bottom:1px solid var(--line);letter-spacing:1.55px;text-transform:uppercase}
+.running b{color:var(--green)}
+footer{margin-top:24px;padding-top:12px;border-top:1px solid var(--line)}
+footer a{text-decoration:none}
+footer small{font-size:inherit}
+h1,h2{font-size:clamp(28px,4vw,36px);line-height:1.14;margin:20px 0 10px;letter-spacing:-.7px;font-weight:720}
+h3{margin:23px 0 7px;font-size:21px;line-height:1.28}
+p{margin:0 0 9px}
+strong{font-weight:670}
+.lead{font-size:18px;color:var(--sub);margin-bottom:20px}
+code{font:600 .94em Consolas,monospace;color:#11455b}
+figure{margin:20px 0}
+.zoom{display:block;width:100%;margin:0;padding:0;background:#0b1c28;overflow:hidden;border:none;border-radius:10px;cursor:zoom-in;position:relative}
+.zoom img{width:100%;height:auto;display:block}
+.key{position:absolute;display:block;left:var(--x);top:var(--y);height:var(--h);width:var(--w);border:2px solid #ffbc56;border-radius:7px;box-shadow:0 0 0 1px #47250077;pointer-events:none}
+figcaption{color:var(--sub);margin:7px 0 0;font-size:14px;line-height:1.4}
+ol{list-style:none;padding:0;margin:16px 0;counter-reset:guide}
+li{counter-increment:guide;position:relative;padding-left:40px;margin-bottom:12px}
+li:before{content:counter(guide);position:absolute;top:0;left:0;font:700 15px/28px Arial;text-align:center;width:28px;border-radius:50%;background:#dbf6ed;color:#07584a}
+.note{background:#e8f7f2;color:#123e37;border-left:4px solid #07866c;margin:18px 0 0;padding:13px 17px;border-radius:0 8px 8px 0}
+.note p:last-child{margin-bottom:0}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:18px}
+.compare h3{margin:0 0 6px;font-size:19px}
+.compare p{margin:0}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.34;font-variant-numeric:tabular-nums;margin:12px 0 14px}
+th,td{text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+thead{background:#eaf1f3}
+tbody th{font-weight:600}
+.numeric :is(th,td):not(:first-child){text-align:right}
+.keys th{width:30%;color:var(--green)}
+dialog{background:var(--blue);color:white;border:0;border-radius:12px;max-width:96vw;max-height:94dvh;padding:12px;overflow:auto}
+dialog::backdrop{background:#06141dde}
+dialog button{position:sticky;top:0;left:0;float:right;display:block;color:white;background:#19384a;font:600 16px Arial;cursor:pointer;padding:9px 16px;border:1px solid #648998;border-radius:7px;margin-bottom:8px}
+dialog img{clear:both;display:block;max-width:none;min-width:800px}
+body:has(dialog[open]){overflow:hidden}
+.print{display:none}
+@media screen and (max-width:720px){
+ body{font-size:16px}.brand{font-size:15px;letter-spacing:1.8px;gap:8px}.brand i{width:16px;height:16px;box-shadow:inset 0 0 0 3px var(--blue),inset 0 0 0 5px var(--mint)}
+ .menu{padding:10px 14px;gap:7px}.menu a{padding:7px 9px;font-size:13px}
+ nav{padding:5px;gap:1px}nav a{font-size:14px!important}nav span{display:none}
+ main{margin:10px auto}article{padding:22px 16px;border-radius:0;margin-bottom:12px}
+ .lead{font-size:16px}h3{font-size:19px}.compare{grid-template-columns:1fr;gap:13px}
+ table{font-size:14px}th,td{padding:8px 5px}li{padding-left:34px}
+ li:before{font:700 13px/25px Arial;width:25px}.note{padding:10px 12px}.running,footer{font-size:11px;letter-spacing:.75px}
+ figure{margin:16px 0}.zoom{border-radius:5px}.key{border-radius:3px;border-width:1px}figcaption{font-size:13px}
+ .extended{display:none}html{scroll-padding-top:112px}
+}
+@media screen and (max-width:420px){
+ nav{padding:4px 7px;gap:3px}nav a{font-size:13px!important;padding:7px 4px!important}
+ .numeric{font-size:13px}.numeric th,.numeric td{padding:8px 3px}
+}
+@media screen and (max-width:365px){nav a{font-size:12px!important}nav{gap:0}.numeric{font-size:12px}.numeric th,.numeric td{padding:7px 2px}.brand i{display:none}.brand{letter-spacing:1px}.menu{padding-inline:9px}.menu a{padding:7px 6px}}
+@page{size:A4;margin:0}
+@media print{
+ *{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+ body{background:white;font:11pt/1.38 Arial,sans-serif}
+ main{margin:0;width:100%}.top,dialog,.web{display:none!important}.print{display:inline}
+ article{box-shadow:none;border-radius:0;margin:0;width:210mm;height:296.8mm;padding:13mm 16mm 12mm;position:relative;break-after:page;page-break-after:always}
+ article:last-child{break-after:auto;page-break-after:auto}
+ .running,footer{font-size:9pt}.running{padding-bottom:8px}
+ footer{position:absolute;bottom:10mm;left:16mm;right:16mm;padding-top:8px;margin:0}
+ h1,h2{font:700 23pt/1.13 Arial,sans-serif;margin:15px 0 8px;letter-spacing:-.6px}
+ .lead{font-size:11.5pt;margin:0 0 12px}
+ h3{font-size:13.5pt;margin:16px 0 6px}
+ p{margin:0 0 6px}
+ figure{margin:13px 0}.zoom{border-radius:6px}.zoom img{width:100%;height:auto}
+ figcaption{font-size:9.5pt;margin-top:5px}.key{border-radius:5px}
+ .note{padding:10px 13px;margin:13px 0 0}
+ .compare{margin-top:14px;gap:18px}.compare h3{font-size:12pt}
+ table{font-size:10.4pt;margin:9px 0 11px}th,td{padding:7px 9px}
+ ol{margin:12px 0}li{padding-left:32px;margin:0 0 9px}li:before{font:700 10pt/22px Arial;width:22px}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="menu">
+    <div class="brand"><i aria-hidden="true"></i>КОНТУР</div>
+    <a href="Kontur_Guide.pdf" target="_blank" rel="noopener"><span class="extended">Инструкция в </span>PDF ↗</a>
+    <a class="launch" href="index.html?demo=1" target="_blank" rel="noopener">Начать показ ↗</a>
+  </div>
+  <nav aria-label="Разделы инструкции">
+    <a href="#start"><span>01</span>Старт</a>
+    <a href="#map"><span>02</span>Карта</a>
+    <a href="#log"><span>03</span>Журнал</a>
+    <a href="#settings"><span>04</span>Настройки</a>
+    <a href="#compare"><span>05</span>Эксперимент</a>
+  </nav>
+</div>
+<main>
+<article id="start">
+  <div class="running"><b>КОНТУР • М-01</b><span>Инструкция &nbsp; / &nbsp; 3.1</span></div>
+  <h1>Как запустить первый рейс</h1>
+  <p class="lead">М-01 движется по подвесному монорельсу, осматривает шесть зон сверху и передаёт записи на доке. События в демонстрации заданы заранее.</p>
+  <p><strong>Через интернет.</strong> Откройте <a href="https://waxenov.github.io/2035/?demo=1" target="_blank" rel="noopener">контрольный показ</a>. Он начинается с рейса № 1 и не меняет рабочий журнал. <span class="web">Можно нажать «Начать показ» вверху этой страницы.</span></p>
+  <p><strong>Без интернета.</strong> Заранее <a href="https://waxenov.github.io/2035/Kontur_Offline.zip">скачайте архив</a> и распакуйте его целиком. Откройте <code>demo.html</code> в браузере. В комплекте для защиты файл лежит в папке <code>Site</code>.</p>
+  <ol>
+    <li>На вкладке «Обзор» оставьте все ветви доступными и алгоритм «По риску». Вверху нажмите <strong>«Монорельс 3D»</strong>.</li>
+    <li>Нажмите <strong>«Автопоказ»</strong> справа внизу. Камеры переключатся сами. При ускорении ×30 модельный рейс на 24 мин 20 с занимает около 49 секунд.</li>
+    <li>Дождитесь надписи <strong>«Стыковка»</strong>. Нажмите <strong>«Карта 2D»</strong> справа вверху, затем <strong>«Отчёт за рейс»</strong> на панели М-01.</li>
+  </ol>
+  <figure>
+    <button class="zoom" type="button" aria-label="Увеличить изображение. Сцена монорельса с кнопками «Автопоказ» и «Карта 2D»">
+      <img src="guide/route.jpg" width="1080" height="620" alt="Сцена монорельса с кнопками «Автопоказ» и «Карта 2D»">
+      <span class="key" aria-hidden="true" style="--x:69.9%;--y:83.5%;--w:12%;--h:8.5%"></span>
+      <span class="key" aria-hidden="true" style="--x:86%;--y:3.2%;--w:10.7%;--h:8.3%"></span>
+    </button>
+    <figcaption>Внизу справа запускается автопоказ. Вверху справа можно вернуться на карту.</figcaption>
+  </figure>
+  <p>Во время показа оставьте вкладку активной. Если переключиться на другую вкладку, стенд приостановит рейс. Для продолжения нажмите «Продолжить».</p>
+  <div class="note"><strong>Проверка результата.</strong> Первый рейс проходит 1 300 м и расходует 36,5 Вт·ч. В отчёте появятся результаты шести осмотров и три события. Если 3D недоступно, тот же рейс можно пройти на карте по инструкции в разделе 2.</div>
+  <footer>
+    <a class="web" href="#start">К началу ↑</a>
+    <a class="print" href="https://waxenov.github.io/2035/?demo=1">waxenov.github.io/2035/?demo=1</a>
+    <small>Подвесной робот-инспектор &nbsp; / &nbsp; 01 из 05</small>
+  </footer>
+</article>
+<article id="map">
+  <div class="running"><b>КОНТУР • М-01</b><span>Инструкция &nbsp; / &nbsp; 3.1</span></div>
+  <h2>Карта и управление камерой</h2>
+  <p class="lead">На вкладке «Обзор» можно вести рейс вручную. Этот способ удобен, когда нужно задержаться на одном событии и объяснить, что видит оператор.</p>
+  <ol>
+    <li>Чтобы пройти рейс без 3D, начните новый показ и нажмите <strong>«Следующая точка»</strong> под картой. М-01 остановится после осмотра зоны № 5 «Погрузка». На борту появится первое событие.</li>
+    <li>Над картой нажмите <strong>«Оператор»</strong>. Положение каретки и событие скроются. Останутся план и прогноз заряда. Так стенд показывает работу без связи.</li>
+    <li>Нажмите <strong>«Наблюдатель»</strong>. Нажмите <strong>«Следующая точка»</strong> ещё пять раз, затем <strong>«На док»</strong>. Для непрерывного движения нажмите «Начать обход» в начале рейса или «Продолжить» после паузы.</li>
+  </ol>
+  <figure>
+    <button class="zoom" type="button" aria-label="Увеличить изображение. Первая остановка М-01 над погрузкой и список осмотров">
+      <img src="guide/map.jpg" width="1026" height="567" alt="Первая остановка М-01 над погрузкой и список осмотров">
+      <span class="key" aria-hidden="true" style="--x:20%;--y:83.5%;--w:15.9%;--h:9.3%"></span>
+      <span class="key" aria-hidden="true" style="--x:65.8%;--y:55.3%;--w:32.4%;--h:6.6%"></span>
+    </button>
+    <figcaption>Бирюзовая линия показывает пройденный путь, пунктирная — план. Справа указано время каждого осмотра от начала рейса.</figcaption>
+  </figure>
+  <h3>Как осмотреть сцену вручную</h3>
+  <p>Откройте «Монорельс 3D». Кнопка <strong>«Облёт»</strong> показывает площадку целиком. Перетащите сцену для поворота, прокрутите колесо мыши для приближения. Режим <strong>«Каретка»</strong> показывает подвес сбоку, <strong>«С борта»</strong> — участок под камерой.</p>
+  <p>Чтобы рассмотреть событие, нажмите <strong>«К точке»</strong>, затем «С борта». Выбор камеры отключает автоматическую смену ракурса. Кнопка «Карта 2D» или клавиша Esc вернёт вас на карту и поставит рейс на паузу.</p>
+  <div class="note"><strong>Ускорение ×10–×120</strong> меняет темп показа. Скорость каретки в метрах в секунду задаётся отдельно в инженерном центре.</div>
+  <footer>
+    <a class="web" href="#start">К началу ↑</a>
+    <a class="print" href="https://waxenov.github.io/2035/?demo=1">waxenov.github.io/2035/?demo=1</a>
+    <small>Подвесной робот-инспектор &nbsp; / &nbsp; 02 из 05</small>
+  </footer>
+</article>
+<article id="log">
+  <div class="running"><b>КОНТУР • М-01</b><span>Инструкция &nbsp; / &nbsp; 3.1</span></div>
+  <h2>Журнал и отчёт за рейс</h2>
+  <p class="lead">Оператор получает записи после возвращения на док. До этого момента на вкладке «Журнал» доступны только результаты предыдущих рейсов.</p>
+  <ol>
+    <li>После стыковки нажмите <strong>«Отчёт за рейс»</strong>. Чтобы вернуться к нему позже, откройте <strong>«Журнал»</strong> и выберите номер рейса в списке «Все рейсы».</li>
+    <li>Проверьте шесть зон в сводке. <strong>«Осмотрено без событий»</strong> означает, что осмотр состоялся. <strong>«Пропуск»</strong> указывает на недоступную ветвь или нехватку энергии.</li>
+    <li>В карточке события откройте список <strong>«Решение»</strong>. Выберите «Подтверждено» или «Отклонено». Если кадра недостаточно, оставьте «На проверке». Фильтр «Все решения» поможет найти оставшиеся карточки.</li>
+  </ol>
+  <figure>
+    <button class="zoom" type="button" aria-label="Увеличить изображение. Сводка по шести зонам первого рейса и решение по событию на погрузке">
+      <img src="guide/journal.jpg" width="1015" height="531" alt="Сводка по шести зонам первого рейса и решение по событию на погрузке">
+      <span class="key" aria-hidden="true" style="--x:82.2%;--y:78.8%;--w:16.3%;--h:10%"></span>
+      <span class="key" aria-hidden="true" style="--x:73.3%;--y:3%;--w:25.4%;--h:10%"></span>
+    </button>
+    <figcaption>В первом рейсе камера фиксирует сотрудника без жилета на погрузке, перекрытый проход на складе и сотрудника без каски в цехе сборки.</figcaption>
+  </figure>
+  <p>Время рядом с зоной отсчитывается от старта. Например, на погрузке событие отмечено через 3 мин 11,5 с. Оператор получит запись только через 21 мин 08,5 с после съёмки.</p>
+  <div class="compare">
+    <div><h3>Сохранить отчёт с кадрами</h3><p>Выберите нужный рейс и «Все решения». Нажмите <strong>«Печать / PDF»</strong>. В окне печати выберите принтер или сохранение в PDF.</p></div>
+    <div><h3>Выгрузить таблицу</h3><p>Нажмите <strong>«Скачать CSV»</strong>. Для каждого выбранного рейса в таблице будет шесть строк без снимков, независимо от фильтра решений. Путь и расход учитывайте один раз на рейс.</p></div>
+  </div>
+  <div class="note"><strong>До закрытия демонстрации сохраните нужный отчёт.</strong> При перезагрузке временный журнал очищается. Для сохранения решений между сеансами откройте <a href="https://waxenov.github.io/2035/" target="_blank" rel="noopener">рабочий режим</a> или <code>index.html</code>. Данные остаются в текущем браузере на этом устройстве.</div>
+  <footer>
+    <a class="web" href="#start">К началу ↑</a>
+    <a class="print" href="https://waxenov.github.io/2035/?demo=1">waxenov.github.io/2035/?demo=1</a>
+    <small>Подвесной робот-инспектор &nbsp; / &nbsp; 03 из 05</small>
+  </footer>
+</article>
+<article id="settings">
+  <div class="running"><b>КОНТУР • М-01</b><span>Инструкция &nbsp; / &nbsp; 3.1</span></div>
+  <h2>Как изменить маршрут и запас хода</h2>
+  <p class="lead">Меняйте параметры до старта или после стыковки.</p>
+  <h3>Опыт 1. Закройте ветвь погрузки</h3>
+  <p>В «Обзоре» откройте список <strong>«Все ветви доступны»</strong> и выберите <strong>«С2 прямо»</strong>. Оставьте алгоритм «По риску». Завершите рейс и найдите в отчёте пропуск погрузки.</p>
+  <table class="numeric">
+    <thead><tr><th>Ветви</th><th>Осмотрено</th><th>Путь</th><th>Время</th><th>Расход</th></tr></thead>
+    <tbody><tr><th>Открыты все</th><td>6 из 6</td><td>1 300 м</td><td>24:20</td><td>36,50 Вт·ч</td></tr>
+    <tr><th>С2 прямо</th><td>5 из 6</td><td>1 135 м</td><td>21:05</td><td>31,63 Вт·ч</td></tr></tbody>
+  </table>
+  <h3>Опыт 2. Сравните два плана на малой батарее</h3>
+  <p>Откройте <strong>новый контрольный показ</strong>. Выберите <strong>«Инженерный центр» → «Малая батарея» → «Применить к плану»</strong>. На карте режим «По риску» предложит две зоны. До старта смените его на «По охвату». В план добавится мастерская, всего получится три зоны.</p>
+  <p>Ползунки меняют расчёт сразу. Проверьте запас энергии и нажмите «Применить к плану», чтобы перенести параметры на карту.</p>
+  <h3>Как показать устройство М-01</h3>
+  <p>Прокрутите инженерный центр вниз. Потяните ползунок <strong>«Разнести узлы»</strong> вправо, поверните модель мышью и выберите <strong>«Снизу»</strong>, чтобы показать объектив. Верните ползунок влево и нажмите «Общий вид».</p>
+  <figure>
+    <button class="zoom" type="button" aria-label="Увеличить изображение. Модель подвесной каретки с разнесёнными узлами">
+      <img src="guide/assembly.jpg" width="1016" height="421" alt="Модель подвесной каретки с разнесёнными узлами">
+      <span class="key" aria-hidden="true" style="--x:60.3%;--y:28%;--w:37.6%;--h:15.2%"></span>
+    </button>
+    <figcaption>В собранном виде габариты М-01 составляют 420 × 240 × 320 мм.</figcaption>
+  </figure>
+  <div class="note"><strong>Чтобы вернуть исходные настройки,</strong> выберите «Контрольный» и «Применить к плану». Проверьте ветви и алгоритм отдельно. Смена параметров сохраняет положение стрелки и историю рейсов.</div>
+  <footer>
+    <a class="web" href="#start">К началу ↑</a>
+    <a class="print" href="https://waxenov.github.io/2035/?demo=1">waxenov.github.io/2035/?demo=1</a>
+    <small>Подвесной робот-инспектор &nbsp; / &nbsp; 04 из 05</small>
+  </footer>
+</article>
+<article id="compare">
+  <div class="running"><b>КОНТУР • М-01</b><span>Инструкция &nbsp; / &nbsp; 3.1</span></div>
+  <h2>Как сравнить четыре стратегии</h2>
+  <p class="lead">М-01 может идти по номерам зон, выбирать ближайшую точку, отдавать приоритет риску или искать самый экономичный маршрут с максимальным охватом.</p>
+  <ol>
+    <li>Запустите новый показ. Откройте <strong>«Эксперимент»</strong> и выберите <strong>«30 рейсов»</strong>. Условия для всех одинаковы. Рабочий журнал не меняется.</li>
+    <li>Сопоставьте режимы <strong>«По риску»</strong> и <strong>«По охвату»</strong>. Оба замечают 68 событий из 100. Расход за 30 рейсов снижается с 1 303,8 до 1 095 Вт·ч. В этом опыте экономия равна 16 %.</li>
+    <li>Прокрутите страницу до таблицы совпадений. Чтобы проверить выбранный алгоритм на карте, нажмите <strong>«Запланировать рейс»</strong> в его карточке.</li>
+  </ol>
+  <figure>
+    <button class="zoom" type="button" aria-label="Увеличить изображение. Таблица совпадений по зонам для стратегий по риску и по охвату">
+      <img src="guide/events.jpg" width="1016" height="479" alt="Таблица совпадений по зонам для стратегий по риску и по охвату">
+
+    </button>
+    <figcaption>Совпали 53 события. Ещё по 15 заметила только одна из двух стратегий. Обе пропустили 17. Это результат моделирования.</figcaption>
+  </figure>
+  <h3>Если что-то пошло не так</h3>
+  <table class="keys">
+    <tbody>
+      <tr><th>3D не открывается</th><td>Используйте «Обзор» → «Следующая точка» → «На док». Без WebGL журнал сохранит результат осмотра без снимка.</td></tr>
+      <tr><th>Старт недоступен</th><td>Не хватает энергии на возврат с резервом 20 %. Примените набор «Контрольный» в инженерном центре.</td></tr>
+      <tr><th>Рейс остановился</th><td>После смены вкладки вернитесь к рейсу и нажмите «Продолжить». «Сброс рейса» удалит ещё не переданные записи.</td></tr>
+      <tr><th>Журнал пуст</th><td>Нажмите «На док» после последней точки. Выберите фильтры «Все рейсы» и «Все решения».</td></tr>
+    </tbody>
+  </table>
+  <div class="note"><strong>Для повторного показа</strong> сначала сохраните отчёт. Затем откройте <a href="https://waxenov.github.io/2035/?demo=1" target="_blank" rel="noopener">контрольный показ</a> или файл <code>demo.html</code>. Первый рейс снова начнётся с дока D-01.</div>
+  <footer>
+    <a class="web" href="#start">К началу ↑</a>
+    <a class="print" href="https://waxenov.github.io/2035/?demo=1">waxenov.github.io/2035/?demo=1</a>
+    <small>Подвесной робот-инспектор &nbsp; / &nbsp; 05 из 05</small>
+  </footer>
+</article>
+</main>
+<dialog id="preview" aria-label="Увеличенное изображение">
+  <button type="button" autofocus>Закрыть ×</button>
+  <img alt="">
+</dialog>
+<script>
+const preview=document.getElementById('preview');
+const full=preview.querySelector('img');
+document.querySelectorAll('.zoom').forEach(button=>{
+  button.addEventListener('click',()=>{
+    const image=button.querySelector('img');
+    full.src=image.src;
+    full.alt=image.alt;
+    preview.showModal();
+    preview.scrollTo(0,0);
+  });
+});
+preview.querySelector('button').onclick=()=>preview.close();
+preview.addEventListener('click',event=>{if(event.target===preview)preview.close()});
+// При чтении из архива открываем тот же локальный стенд.
+if(location.protocol==='file:' && !matchMedia('print').matches){
+  document.querySelectorAll('article p a,article .note a').forEach(a=>{
+    if(a.pathname==='/2035/')a.href='index.html'+a.search;
+  });
+}
+const articles=Array.from(document.querySelectorAll('article'));
+const links=Array.from(document.querySelectorAll('nav a'));
+let active;
+function syncGuide(){
+  const target=articles.filter(a=>a.getBoundingClientRect().top<=Math.max(165,innerHeight*.28)).pop() || articles[0];
+  if(target===active)return;
+  active=target;
+  links.forEach(a=>{
+    if(a.hash==='#'+target.id)a.setAttribute('aria-current','location');
+    else a.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll',syncGuide,{passive:true});
+window.addEventListener('resize',syncGuide);
+syncGuide();
+</script>
+</body>
+</html>

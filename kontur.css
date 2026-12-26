@@ -90,6 +90,8 @@ strong{font-size:21px}
 :focus-visible{outline:2px solid #fff;outline-offset:3px}
 body{font-variant-numeric:tabular-nums}
 .mode{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px;margin:12px 0;color:var(--dim)}
+#mode{display:flex;flex:1 1 auto;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.help-link{font-weight:650;white-space:nowrap;margin-right:8px}
 .mode a,footer a{text-underline-offset:3px}
 footer button{margin:0 12px}
 select{max-width:100%}
