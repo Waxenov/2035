@@ -1,58 +1,10 @@
-<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>ОмГТУ · Инспектор</title>
-<style>
-*{box-sizing:border-box}body{margin:0 auto;padding:4vw;max-width:1280px;background:#101c26;color:#f4f6ee;font:16px/1.45 'Segoe UI',sans-serif}header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}header,b{color:#69e6cb}h1{font-size:clamp(28px,4vw,48px);letter-spacing:-.04em;margin:24px 0 0}p{color:#b4c6cf;margin:8px 0 22px}main{display:grid;grid-template-columns:1.9fr 1fr;gap:18px}section{background:#1b2c39;border-radius:18px;padding:22px}svg{width:100%;display:block}button,input{background:#293e4e;color:white;font:inherit;padding:10px 15px;border:none;border-radius:9px}button{cursor:pointer}button:hover{outline:1px solid #70e7cd}#go{background:#71e6c6;color:#10252c;font-weight:bold}h2{font-size:21px;margin:6px 0 14px}small{color:#a7beca}strong{font-size:31px}article{padding:12px 0;border-top:1px solid #425261}progress{width:100%;accent-color:#77efd1}details{margin-top:20px}summary{cursor:pointer;font-size:19px;font-weight:bold}input{width:115px}label{display:flex;justify-content:space-between;align-items:center;margin:10px 0} @media(max-width:780px){main{grid-template-columns:1fr}}
-</style>
-<header><b>ОМГТУ　 /　 КОНТУР</b><small>ДЕМОНСТРАЦИЯ　 •　 условные данные</small></header>
-<h1>Автономный робот-инспектор</h1><p>Распознавание на борту во время обхода. Передача отчётов и зарядка на док-станции.</p>
-<main><section><div class="row"><b>01　Маршрут ровера</b><small>Вид сверху · ускоренный цикл</small></div>
-<svg viewBox="0 0 640 390" font-size="16" fill="#d5e5ea">
-<defs><pattern id="grid" width="22" height="22" patternUnits="userSpaceOnUse"><path d="M22 0H0V22" stroke="#304857" fill="none"/></pattern></defs>
-<rect x="8" y="20" width="622" height="344" rx="14" fill="url(#grid)"/>
-<path d="M370 100V32H22V350H370V282M370 156V226" stroke="#93aabb" stroke-width="6" fill="none"/>
-<text x="44" y="62">ЦЕХ</text><text x="464" y="62">ДВОР</text>
-<g fill="#405767"><rect x="144" y="166" width="152" height="54" rx="7"/><rect x="436" y="166" width="72" height="54" rx="7"/></g>
-<text x="190" y="198">Линия</text><text x="448" y="198">Склад</text>
-<path id="track" d="M82 258V128H563V254H82Z" fill="none" stroke="#93aabb" stroke-dasharray="6 7" stroke-width="3"/>
-<path id="trail" fill="none" stroke="#60e9c2" stroke-width="4"/>
-<rect x="54" y="234" width="56" height="45" rx="8" stroke="#72e6c9" fill="#17473f"/><text x="46" y="309">Док</text>
-<circle id="a" cx="230" cy="128" r="9"/><text x="183" y="102">Каска</text>
-<circle id="b" cx="563" cy="254" r="9"/><text x="482" y="293">Проход</text>
-<text x="332" y="102">Ворота</text><text x="332" y="292">Ворота</text>
-<g id="bot"><rect x="-18" y="-13" width="36" height="26" rx="7" fill="#fff"/><circle r="9" fill="#102532"/><circle r="5" fill="#66fad7"/></g></svg>
-<nav><button id="go">Начать обход</button><button id="step">Следующий этап</button><button id="reset">Сначала</button></nav></section>
-<section><b>02　Состояние робота</b><h2 id="phase"></h2><div class="row">Заряд <span id="charge"></span></div><progress id="power" max="100"></progress><p id="note"></p>
-<div class="row"><div><small>На борту в очереди</small><br><strong id="queue"></strong></div><div><small>На посту</small><br><strong id="post"></strong></div></div><div id="events"></div></section></main>
-<p>Карта показывает сценарий для зрителей. Диспетчер не видит движение в реальном времени. События заданы заранее, видеораспознавание не запущено.</p>
-<script>
-const el=id=>document.getElementById(id),path=el('track'),len=path.getTotalLength(),trail=el('trail');
-trail.setAttribute('d',path.getAttribute('d'));
-const times=[0,1,5,9,13,17,19,21,25],dist=[0,0,278,520,737,len,len,len,len],titles=['Готов к обходу','Выезд в цех','Возможное нарушение','Выезд во двор','Препятствие у склада','Стыковка','Передача отчётов','Приём подтверждён','Готов к новому обходу'];
-let t=0,timer;
-function draw(){
-let i=times.findLastIndex(x=>x<=t),d=i===8?len:dist[i]+(dist[i+1]-dist[i])*(t-times[i])/(times[i+1]-times[i]),p=path.getPointAtLength(d);
-el('bot').setAttribute('transform','translate('+p.x+' '+p.y+')');trail.style.strokeDasharray=d+' '+(len+1);
-let n=+(i>=2)+ +(i>=4),sent=i>=7,c=Math.round(t<17?100-32*d/len:68+4*(t-17));
-el('charge').textContent=c+' %';el('power').value=c;el('phase').textContent=titles[i];
-el('note').textContent=['На доке. Очередь пуста.','Связи с постом нет. Камера анализирует кадры.','Местное предупреждение. Кадр сохранён.','Робот продолжает обход без сети.','Проход загромождён. Второй кадр сохранён.','Подключены контакты. Идёт зарядка.','Ждём подтверждения записи обоих отчётов.','Отчёты на посту. Зарядка продолжается.','Заряд восстановлен. Оператор проверяет отчёты.'][i];
-el('queue').textContent=sent?0:n;el('post').textContent=sent?n:0;
-el('events').innerHTML=['Цех · возможное отсутствие каски','Двор · перекрыт проход'].slice(0,n).map((s,j)=>'<article>'+s+'<br><small>№ 00'+(j+1)+'　'+(sent?'На проверке у оператора':'В памяти робота')+'</small></article>').join('');
-['a','b'].forEach((id,j)=>el(id).setAttribute('fill',j<n?'#ffb35b':'#95b0c1'));
-el('go').textContent=timer?'Пауза':t===25?'Повторить':t?'Продолжить':'Начать обход';
-}
-function pause(){clearInterval(timer);timer=null}
-el('go').onclick=()=>{if(timer)pause();else{if(t===25)t=0;timer=setInterval(()=>{t=Math.min(25,(Math.round(t*20)+1)/20);if(t===25)pause();draw()},50)}draw()};
-el('reset').onclick=()=>{pause();t=0;draw()};el('step').onclick=()=>{pause();t=times.find(x=>x>t)??0;draw()};draw()
-</script>
-<details><summary>Когда подвесная система дешевле ровера?</summary>
-<p>Сравним одинаковую зону контроля и срок эксплуатации. Введите свои оценки в рублях. Цены оборудования пока не подтверждены.</p>
-<main><section><label>Длина трассы, м<input type=number min=1 id="meters" value=200></label><label>Ровер с доком и обслуживанием, ₽<input min=0 type=number id="rover"></label><label>Каретка с доком и обслуживанием без пути, ₽<input min=0 type=number id="rail"></label><label>Путь с опорами и монтажом, ₽/м<input min=0 type=number id="cost"></label></section>
-<section><b>Порог стоимости пути</b><h2 id="limit"></h2><p id="result"></p><small>Включите в смету навигацию, подготовку участка, обслуживание трассы и замены батарей за одинаковый период. Если одной машины недостаточно, учтите весь парк.</small></section></main></details>
-<script>
-function compare(){
-let [m,r,k,c]=['meters','rover','rail','cost'].map(id=>el(id).valueAsNumber),ok=m>0&&r>=0&&k>=0,f=x=>x.toLocaleString('ru-RU',{maximumFractionDigits:2});
-el('limit').textContent=!ok?'Введите длину и обе сметы':r<=k?'У каретки нет запаса на путь':f((r-k)/m)+' ₽/м';
-let diff=k+m*c-r;
-el('result').textContent=ok&&c>=0?(diff===0?'Стоимость одинакова':(diff>0?'Ровер':'Подвесная система')+' дешевле на '+f(Math.abs(diff))+' ₽'):'Порог равен разнице смет без пути, делённой на длину трассы. Для сравнения укажите цену метра.';
-}
-document.addEventListener('input',compare);compare()
-</script></html>
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>КОНТУР • Контрольный показ</title>
+  <meta http-equiv="refresh" content="0;url=./index.html?demo=1">
+</head>
+<body><a href="./index.html?demo=1">Открыть стенд с подвесной кареткой М-01</a></body>
+</html>

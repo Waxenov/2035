@@ -63,8 +63,10 @@ function studio(canvas){
  for(let [key,i] of [['pos',0],['col',12]]){let k=gl.getAttribLocation(program,key);gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,3,gl.FLOAT,false,24,i)}
  v('offset',x,y,z);v('rot',Math.cos(a),Math.sin(a));v('shade',shadow);gl.drawArrays(gl.TRIANGLES,0,m.n)
  }
- function frame(eye,aim,dark){
- let scale=Math.min(1.6,devicePixelRatio),w=Math.round(canvas.clientWidth*scale),h=Math.round(canvas.clientHeight*scale);
+ function frame(eye,aim,dark,offscreen=false){
+ if(gl.isContextLost())return;
+ const scale=offscreen?1:Math.min(1.6,devicePixelRatio);
+ const w=offscreen?canvas.width:Math.round(canvas.clientWidth*scale),h=offscreen?canvas.height:Math.round(canvas.clientHeight*scale);
  if(!w||!h)return;
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  gl.viewport(0,0,w,h);
