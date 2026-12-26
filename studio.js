@@ -63,14 +63,14 @@ function studio(canvas){
  for(let [key,i] of [['pos',0],['col',12]]){let k=gl.getAttribLocation(program,key);gl.enableVertexAttribArray(k);gl.vertexAttribPointer(k,3,gl.FLOAT,false,24,i)}
  v('offset',x,y,z);v('rot',Math.cos(a),Math.sin(a));v('shade',shadow);gl.drawArrays(gl.TRIANGLES,0,m.n)
  }
- function frame(eye,aim,dark,offscreen=false){
+ function frame(eye,aim,dark,offscreen=false,background=null){
  if(gl.isContextLost())return;
  const scale=offscreen?1:Math.min(1.6,devicePixelRatio);
  const w=offscreen?canvas.width:Math.round(canvas.clientWidth*scale),h=offscreen?canvas.height:Math.round(canvas.clientHeight*scale);
  if(!w||!h)return;
  if(canvas.width!==w||canvas.height!==h){canvas.width=w;canvas.height=h}
  gl.viewport(0,0,w,h);
- let sky=dark?[.035,.075,.14]:[.67,.81,.87];gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ let sky=background || (dark?[.035,.075,.14]:[.67,.81,.87]);gl.clearColor(...sky,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
  let norm=p=>p.map(i=>i/Math.hypot(...p)),f=norm(aim.map((x,i)=>x-eye[i])),r=norm([-f[2],0,f[0]]),b=[r[1]*f[2]-r[2]*f[1],r[2]*f[0]-r[0]*f[2],r[0]*f[1]-r[1]*f[0]];
  v('sky',...sky);v('night',+dark);v('eye',...eye);v('right',...r);v('up',...b);v('front',...f);v('lens',1.72*h/w,1.72);
  return p=>{let dot=a=>a.reduce((s,x,i)=>s+x*(p[i]-eye[i]),0),z=dot(f);return [w/scale/2+h/scale*.86*dot(r)/z,h/scale*(.5-.86*dot(b)/z),z]}

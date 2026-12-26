@@ -234,3 +234,12 @@ select{max-width:100%}
  .heading small{display:none}
  .journal-help{display:none}
 }
+.assembly{margin-top:16px}
+.assembly-grid{display:grid;grid-template-columns:1.55fr 1fr;gap:24px;margin-top:12px;align-items:center}
+.assembly canvas{display:block;width:100%;height:clamp(340px,31vw,510px);border-radius:8px;cursor:grab;touch-action:none}
+.assembly canvas:active{cursor:grabbing}
+.assembly .views{display:flex;flex-wrap:wrap;gap:7px}
+.assembly label{display:block;margin:18px 0 0;color:var(--mint)}
+.assembly input{display:block;width:100%;margin:12px 0;accent-color:var(--mint)}
+@media(max-width:900px){.assembly-grid{grid-template-columns:minmax(0,1fr);gap:14px}.assembly canvas{height:clamp(240px,65vw,390px)}}
+@media print{.assembly{break-inside:avoid}.assembly .views,.assembly label{display:none}.assembly canvas{height:260px}}

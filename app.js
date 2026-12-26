@@ -194,6 +194,7 @@ function engineering() {
     <p>Применение настроек создаёт план от дока. Журнал и положение стрелок сохраняются.</p>
     </section><section id="calc" class="box pad"></section></div>`;
   recalc();
+  appendCarriageView();
 }
 function draft() {
   return Object.fromEntries(Object.keys(limits).map(k=>[k,+$('input-'+k).value]));
