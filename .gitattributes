@@ -1,0 +1,14 @@
+# PDF, OOXML and packed releases contain binary offsets. Never convert line endings.
+*.pdf binary
+*.docx binary
+*.pptx binary
+*.xlsx binary
+*.zip binary
+*.jpg binary
+*.png binary
+*.js text eol=lf
+*.cjs text eol=lf
+*.html text eol=lf
+*.css text eol=lf
+*.md text eol=lf
+*.py text eol=lf
