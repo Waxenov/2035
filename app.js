@@ -224,6 +224,22 @@ function recalc() {
     '<small>Q — ёмкость, T — температура, L — путь в метрах, N — число осмотров, S — число переводов. Напряжение 24 В. Коэффициенты холода условные. Мощность постоянна, влияние скорости на тягу отдельно не моделируется.</small>';
 }
 
+function overlapTable(a,b) {
+  const {rows,totals}=overlap(a,b);
+  const t=totals;
+  const row=({i,windows,common,left,right,missed})=>
+    '<tr><th scope="row">'+(i?zones[i]:'Всего')+'</th>'+
+    [windows,common,left,right,missed].map(x=>'<td>'+x+'</td>').join('')+'</tr>';
+  return `<section class="box pad match">
+    <h2>Какие события заметили обе стратегии</h2>
+    <p>Из ${t.windows} событий обе стратегии заметили ${t.common}. Только «По риску» — ${t.left}, только «По охвату» — ${t.right}. Обе пропустили ${t.missed}. Совпадение проверяется по номеру рейса и зоне.</p>
+    <div role="region" aria-label="События по зонам" tabindex="0">
+      <table><thead><tr><th>Зона</th><th>События</th><th>Обе</th><th>Только по риску</th><th>Только по охвату</th><th>Обе пропустили</th></tr></thead>
+      <tbody>${rows.map(row).join('')}</tbody><tfoot>${row(totals)}</tfoot></table>
+    </div>
+    <small>График осмотров определяет, в какие временные окна попадает каретка. У двух маршрутов может совпасть число срабатываний при разном составе событий.</small>
+    </section>`;
+}
 function comparison() {
   const results=policies.map((_,i)=>experiment(c,i,n,blocked));
   const first=results[0];
@@ -247,6 +263,7 @@ function comparison() {
       line('Энергия',fmt(r.wh,1)+' Вт·ч')+line('До дока · среднее',r.delay===null?'—':time(r.delay))+
       line('На событие',r.hits?fmt(r.wh/r.hits,2)+' Вт·ч':'—')}
       <button onclick="choosePolicy(${i})">Запланировать рейс</button></section>`).join('')}</div>
+    ${overlapTable(results[2],results[3])}
     <div class="comparison-foot"><section class="box pad">
       <h2>Как читать результат</h2>
       <p>Приоритет по риску учитывает историю и расстояние. Режим «По охвату» перебирает допустимые пути, выбирает максимум осмотров, затем наименьший расход. При равенстве выше ценится ранний осмотр приоритетных зон.</p>

@@ -140,11 +140,11 @@ function journal() {
     <button onclick="window.print()">Печать / PDF</button></div></div>
     ${selected?summaryOf(selected):filterRound?'<p>Старый рейс. Известны только зарегистрированные события.</p>':''}
     <p>Показано событий · ${visible.length} из ${items.length}. ${filterDecision>=0?'Решение · '+decisions[filterDecision]+'. ':''}
-    Снимки хранятся для последних ${frameLimit} карточек при наличии 3D. Решения не меняют учебный сценарий.</p>
+    <span class="journal-help">Снимки хранятся для последних ${frameLimit} карточек при наличии 3D. Решения не меняют учебный сценарий.</span></p>
     ${visible.length?visible.map((z,j)=>'<div class="'+(Math.floor(j/pageSize)===pageNumber?'':'print-only')+'">'+card(z)+'</div>').join(''):
       '<div class="notice">'+(!round?'После возврата на док здесь появятся результаты.':!items.length?'Событий не зарегистрировано.':'Подходящих карточек нет.')+'</div>'}
     ${pages>1?'<div class="controls"><button onclick="journalPage(-1)" '+(!pageNumber?'disabled':'')+'>← Назад</button> '+(pageNumber+1)+' / '+pages+' <button onclick="journalPage(1)" '+(pageNumber+1===pages?'disabled':'')+'>Далее →</button></div>':''}
-    <small>CSV содержит все шесть зон каждого выбранного рейса независимо от фильтра решений. В старых рейсах доступны только события.</small>
+    <small class="journal-help">CSV содержит все шесть зон каждого выбранного рейса независимо от фильтра решений. Длина и расход относятся ко всему рейсу. В старых рейсах доступны только события.</small>
     </section>`;
 }
 function journalPage(delta) {

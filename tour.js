@@ -92,6 +92,10 @@ function launch3D(){
  let api;try{api=studio($('world'))}catch(e){panel.remove();playing=false;render();alert(e.message);return}
  const {mesh,draw,frame,free}=api,{plant,base,carriage,subjects}=createScene(api),canvas=$('world');
  let cam=0,raf=0,yaw=-.48,pitch=.72,zoom=1,drag,auto=false,anchor=0,last=0,routeMesh,which,dirty=true;
+ const closedMarker=mesh((B,C)=>{
+   B(0,0,0,3.8,.55,.44,0xef554f);
+   for(let j=-1;j<=1;j++)B(j,0,0,.33,.57,.46,0xffeee0);
+ });
  const pins=points.map((p,i)=>{
  let el=document.createElement('div');el.className='pin';el.textContent=(i?i+'  ':'')+zones[i];$('pins').append(el);return el
  });
@@ -164,12 +168,17 @@ function launch3D(){
  if(!project)return;
  draw(base);draw(plant,0,0,0,0,1);draw(plant);draw(routeMesh);
  if(cam!==2){draw(carriage,x,0,z,dir,1);draw(carriage,x,0,z,dir)}
+ if (run.blocked) {
+   const [u,v]=xy(points[run.blocked]);
+   draw(closedMarker,u,8.85,Math.sign(v)*2.5);
+ }
  let checked=run.stops.filter(q=>q.t<=elapsed),current=checked.at(-1),next=run.stops[checked.length],hits=checked.filter(q=>q.hit);
  points.forEach((p,i)=>{
  let [u,v]=xy(p),el=pins[i];
  if(i)subjects(i,u,v,eventAt(round-Number(done),i,elapsed));
  let [px,py,depth]=project([u,i?9:10,v]);el.hidden=depth<1||cam===2||cam===1&&i!==next?.i||px<35||px>innerWidth-35||py<68||py>innerHeight-105;
- el.style.left=px+'px';el.style.top=py+'px';el.className='pin '+(hits.some(h=>h.i===i)?'alert':next?.i===i?'focus':'')
+ el.style.left=px+'px';el.style.top=py+'px';el.textContent=(i?i+'  ':'')+zones[i]+(i && i===run.blocked?' · закрыто':'');
+ el.className='pin '+(i && i===run.blocked?'blocked':hits.some(h=>h.i===i)?'alert':next?.i===i?'focus':'')
  });
  let msg=sw?'Перевод стрелки С'+sw:done?'Стыковка · передано событий '+hits.length:current?.hit&&elapsed-current.t<110?'⚠ '+issues[current.i]:!run.t?'Резерв 20% недостижим':at?'Осмотр · '+zones[at.i]:next?'Цель · '+zones[next.i]:'Возврат · док D-01';
  $('hud').innerHTML='<div class="caption">НАБЛЮДАТЕЛЬ　/　М-01</div><h2>'+msg+'</h2><small>Симуляция　 ·　 '+(done?'Синхронизация завершена':'Событий на борту · '+hits.length)+'</small>';

@@ -1,6 +1,6 @@
 'use strict';
 const assert = require('node:assert/strict');
-const {nodes,branches,points,defaults,policies,empty,trip,position,experiment,learn,available} = require('./patrol.js');
+const {nodes,branches,points,defaults,policies,empty,trip,position,experiment,overlap,learn,available} = require('./patrol.js');
 const near = (x,y) => assert.ok(Math.abs(x-y)<1e-7, x+' ≠ '+y);
 const baseline = trip(defaults,empty(),2,0);
 assert.deepEqual(baseline.route,[0,5,2,3,4,6,1,0]);
@@ -104,4 +104,15 @@ for(const [i,name] of policies.entries()) {
     assert.ok(closed.excluded>0 && closed.hits<=closed.total-closed.excluded);
   }
 }
+const both=overlap(experiment(defaults,2,30),experiment(defaults,3,30));
+assert.deepEqual(both.totals,{windows:100,common:53,left:15,right:15,missed:17});
+for (const lock of [0,...branches]) for (const n of [10,30,100]) {
+  const left=experiment(defaults,2,n,lock), right=experiment(defaults,3,n,lock);
+  const {rows,totals:t}=overlap(left,right);
+  assert.equal(t.common+t.left,left.hits);
+  assert.equal(t.common+t.right,right.hits);
+  assert.equal(t.common+t.left+t.right+t.missed,left.total);
+  if(lock)assert.equal(rows[lock-1].windows,rows[lock-1].missed);
+}
+console.log('Совпадение по рейсу и зоне:',both.totals);
 console.log('Проверено сценариев:',tests);

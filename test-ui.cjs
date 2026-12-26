@@ -89,6 +89,10 @@ const fs=require('node:fs');
  await steps(7);
  for(let i=1;i<=4;i++){await nav(i);await fits()}
  await select('[aria-label="Рейс"]',1);await fits();
+ await nav(3);
+ assert.deepEqual(await page.locator('.match tfoot td').allTextContents(),['100','53','15','15','17']);
+ await select('[aria-label="Число рейсов"]',100);
+ await fits();
  await view(1280,800);
  await go();
  const old=JSON.parse(saved);

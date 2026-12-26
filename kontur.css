@@ -186,7 +186,20 @@ select{max-width:100%}
  #hud>.caption{display:none}.bottom3{bottom:4px;padding:5px 9px}
  .top3 button,.bottom3 button,.bottom3 select{padding:4px 8px;font-size:12px}
 }
+.match{margin-top:14px}
+.match p{margin:8px 0 16px}
+.match [role=region]{overflow-x:auto}
+.match table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+.match th,.match td{text-align:center;padding:9px 10px;border-bottom:1px solid var(--line);font-size:14px}
+.match th:first-child{text-align:left}
+.match thead th{color:var(--dim);font-weight:500;line-height:1.26}
+.match tfoot{color:var(--mint);font-weight:700}
+.match small{display:block;margin-top:12px}
+.pin.blocked{border-color:#ff9797;color:#ff9797}
 @media print{
+ .match{break-inside:avoid}
+ .match th,.match td{padding:5px;font-size:12px}
+ .match [role=region]{overflow:visible}
  @page{size:A4;margin:13mm}
  *{color:#111!important;border-color:#aaa!important;box-shadow:none!important}
  body,main,.box,.stats,article,small,p,.dim,.notice,.zones>div{background:white!important;color:black!important}
@@ -204,4 +217,20 @@ select{max-width:100%}
  .heading:before{content:"КОНТУР   /   М-01     •     УЧЕБНАЯ СИМУЛЯЦИЯ";display:block;width:100%;font-size:11px}
  .heading{margin:0 0 8px}
  .comparison-foot{display:block}
+ .stats{grid-template-columns:repeat(4,1fr);margin-bottom:10px;border-radius:4px}
+ .stats div{padding:7px 10px}
+ .stats strong{font-size:17px}
+ .stats small{font-size:11.5px}
+ .pad{padding:12px}
+ .zones{grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin:6px 0}
+ .zones>div{border:1px solid #ccc;padding:6px;border-radius:3px}
+ .zones>div,.zones strong{font-size:12px}
+ .event{padding:10px 0}
+ .event h2{font-size:16px}
+ .event label{display:grid;font-size:12px}
+ .notice{font-size:14px;padding:4px 0;margin:6px 0}
+ .box p{font-size:12px;margin:6px 0}
+ .box small{font-size:11px}
+ .heading small{display:none}
+ .journal-help{display:none}
 }

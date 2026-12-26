@@ -150,6 +150,7 @@ function learn(s,run) {
 }
 function experiment(c,policy,n,blocked=0) {
   const s=empty();
+  const observations=zones.map(()=>({windows:0,rounds:[]}));
   let total=0,hits=0,m=0,wh=0,delay=0,visits=0,departures=0,excluded=0;
   for (let r=0;r<n;r++) {
     const run=trip(c,s,policy,r,blocked);
@@ -160,16 +161,35 @@ function experiment(c,policy,n,blocked=0) {
     for (const i of nodes) {
       if (incident(r,i)) {
         total++;
+        observations[i].windows++;
         if (!run.route.includes(i)) excluded++;
       }
     }
-    for (const z of run.stops) if (z.hit) { hits++; delay+=run.t-z.t; }
+    for (const z of run.stops) if (z.hit) { hits++; delay+=run.t-z.t; observations[z.i].rounds.push(r); }
   }
-  return {total,hits,m,wh,visits,delay:hits ? delay/hits : null,departures,excluded};
+  return {total,hits,m,wh,visits,delay:hits ? delay/hits : null,departures,excluded,observations};
+}
+
+// Один инцидент задаётся номером рейса и зоной. Одинаковое количество
+// срабатываний у двух стратегий не гарантирует совпадения самих инцидентов.
+function overlap(a,b) {
+  const rows=nodes.map(i=>{
+    const x=a.observations[i], y=b.observations[i];
+    if (x.windows!==y.windows) throw Error('Разные сценарии');
+    const seen=new Set(y.rounds);
+    const common=x.rounds.filter(r=>seen.has(r)).length;
+    const left=x.rounds.length-common, right=y.rounds.length-common;
+    return {i,windows:x.windows,common,left,right,missed:x.windows-common-left-right};
+  });
+  const totals={};
+  for (const k of ['windows','common','left','right','missed']) {
+    totals[k]=rows.reduce((sum,z)=>sum+z[k],0);
+  }
+  return {rows,totals};
 }
 
 if (typeof module!=='undefined' && module.exports) {
   module.exports={zones,points,policies,nodes,branches,defaults,limits,validConfig,
     legs,dist,power,available,budget,duration,energy,risk,empty,plan,trip,position,
-    incident,eventAt,learn,experiment};
+    incident,eventAt,learn,experiment,overlap};
 }
