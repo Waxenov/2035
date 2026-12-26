@@ -50,7 +50,13 @@ def main():
         re.fullmatch(r"[a-z0-9-]+\.(?:html|css|js)", name) for name in names
     ):
         raise ValueError("Проверьте локальные зависимости в index.html")
-    site = {name: ROOT / name for name in names}
+    guide = (ROOT / "guide.html").read_text(encoding="utf-8")
+    pictures = re.findall(r'<img src="([^"]+)"', guide)
+    if not pictures or not all(re.fullmatch(r"guide/[a-z0-9-]+\.jpg", img) for img in pictures):
+        raise ValueError("Проверьте иллюстрации руководства")
+    if 'href="guide.html"' not in html or 'href="Kontur_Guide.pdf"' not in guide:
+        raise ValueError("Не найдена ссылка на инструкцию")
+    site = {name: ROOT / name for name in (*names, "guide.html", "Kontur_Guide.pdf", *pictures)}
     package("Kontur_Offline.zip", site, args.check)
     if not args.local:
         return
@@ -59,6 +65,7 @@ def main():
     for name, src in site.items():
         dest = local / name
         if not args.check:
+            dest.parent.mkdir(parents=True, exist_ok=True)
             shutil.copyfile(src, dest)
         if dest.read_bytes().replace(b"\r\n", b"\n") != src.read_bytes().replace(b"\r\n", b"\n"):
             raise ValueError(f"Копия стенда устарела — {name}")
